@@ -1,5 +1,9 @@
 name: Java Tests
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - main
+  pull_request:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -17,6 +21,7 @@ jobs:
       with:
         java-version: ${{ matrix.java }}
         distribution: temurin
+        cache: maven
     - name: Formatting check
       run: ./mvnw -B spotless:check
     - name: Test with Maven
